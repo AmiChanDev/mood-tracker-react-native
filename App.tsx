@@ -5,11 +5,13 @@ import { Platform } from "react-native";
 import HomeScreen from "./screens/HomeScreen";
 import HistoryScreen from "./screens/HistoryScreen";
 import SplashScreen from "./screens/SplashScreen";
+import WelcomeScreen from "./screens/WelcomeScreen";
 
 type NavigatorParamList = {
   Splash: undefined,
+  Welcome: undefined,
   Home: undefined,
-  History: undefined
+  History: undefined,
 }
 
 const Stack = createNativeStackNavigator<NavigatorParamList>();
@@ -23,6 +25,7 @@ export default function App() {
           component={SplashScreen}
           options={{ headerShown: false }}
         />
+        <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Home" component={HomeScreen} options={HomeStyles} />
         <Stack.Screen name="History" component={HistoryScreen} options={HistoryStyles} />
       </Stack.Navigator>

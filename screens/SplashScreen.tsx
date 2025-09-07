@@ -7,6 +7,7 @@ type NavigatorParamList = {
     Splash: undefined;
     Home: undefined;
     History: undefined;
+    Welcome: undefined;
 };
 
 type SplashScreenNavigationProp = NativeStackNavigationProp<
@@ -19,11 +20,12 @@ const SplashScreen = () => {
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            navigation.replace("Home"); //2seconds
-        }, 3000);
+            navigation.replace("Welcome"); //3s
+        }, 2000);
 
         return () => clearTimeout(timer);
     }, [navigation]);
+
 
     return (
         <View style={styles.container}>
