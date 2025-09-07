@@ -17,6 +17,7 @@ import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import * as ImagePicker from "expo-image-picker";
+import { PUBLIC_URL } from "../util/config";
 
 type NavigatorParamList = {
   Home: undefined;
@@ -35,8 +36,6 @@ const HomeScreen = () => {
   const navigation = useNavigation<HomeScreenNavigationProp>();
   const STORAGE_KEY = "@moodList:key";
   const moodList = ["😊", "😐", "😢"];
-
-  const PUBLIC_URL = "https://a7393b4d069f.ngrok-free.app";
 
   const saveMood = async () => {
     if (!selectedMood) {

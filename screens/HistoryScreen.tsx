@@ -12,9 +12,9 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Mood } from "../types/Mood";
+import { PUBLIC_URL } from "../util/config";
 
 const STORAGE_KEY = "@moodList:key";
-const PUBLIC_URL = "https://a7393b4d069f.ngrok-free.app";
 
 const HistoryScreen = () => {
   const [moods, setMoods] = useState<Mood[]>([]);
@@ -81,10 +81,6 @@ const HistoryScreen = () => {
 
   return (
     <View style={styles.container}>
-      <Pressable style={styles.reportButton}>
-        <Text style={styles.title}>Mood Report</Text>
-      </Pressable>
-
       <FlatList
         data={moods}
         keyExtractor={(item) => item.id}

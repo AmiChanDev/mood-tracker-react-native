@@ -4,18 +4,25 @@ import { Platform } from "react-native";
 
 import HomeScreen from "./screens/HomeScreen";
 import HistoryScreen from "./screens/HistoryScreen";
+import SplashScreen from "./screens/SplashScreen";
 
-type navigatorParamList = {
+type NavigatorParamList = {
+  Splash: undefined,
   Home: undefined,
   History: undefined
 }
 
-const Stack = createNativeStackNavigator<navigatorParamList>();
+const Stack = createNativeStackNavigator<NavigatorParamList>();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+      <Stack.Navigator initialRouteName="Splash">
+        <Stack.Screen
+          name="Splash"
+          component={SplashScreen}
+          options={{ headerShown: false }}
+        />
         <Stack.Screen name="Home" component={HomeScreen} options={HomeStyles} />
         <Stack.Screen name="History" component={HistoryScreen} options={HistoryStyles} />
       </Stack.Navigator>
