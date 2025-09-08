@@ -103,7 +103,7 @@ const HistoryScreen = () => {
               <Image
                 source={{ uri: item.image }}
                 style={styles.image}
-                resizeMode="cover"
+                resizeMode="contain"
               />
             )}
           </View>
